@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Decision Room — Simulate how groups make decisions after hearing your narrative.">
+  <title>Decision Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- Header -->
+    <header id="header">
+      <div class="header-left">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" fill="#3b82f6" opacity="0.9" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" fill="#f59e0b" opacity="0.9" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" fill="#10b981" opacity="0.9" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" fill="#f43f5e" opacity="0.9" />
+            </svg>
+          </div>
+          <span class="logo-text">Decision Room</span>
+        </div>
+      </div>
+      <div class="header-center">
+        <div class="stage-indicator">
+          <div class="stage-step active" data-stage="presentation">
+            <span class="stage-number">1</span>
+            <span class="stage-label">Present</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step" data-stage="qa">
+            <span class="stage-number">2</span>
+            <span class="stage-label">Q&A</span>
+          </div>
+          <div class="stage-connector"></div>
+          <div class="stage-step" data-stage="discussion">
+            <span class="stage-number">3</span>
+            <span class="stage-label">Deliberation</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="btn-restart" class="btn-ghost" style="display:none;">New Session</button>
+      </div>
+    </header>
+
+    <!-- Panel Members Bar — Larger faces, vertical layout -->
+    <div id="panel-bar">
+      <div class="panel-member" data-member="hiring_manager">
+        <div class="member-avatar-wrap" style="--member-color: #3b82f6;">
+          <video class="member-video" src="faces/nautral_asian_woman.mp4" autoplay loop muted playsinline></video>
+        </div>
+        <div class="member-info">
+          <span class="member-name">Sarah Chen</span>
+          <span class="member-title">Hiring Manager</span>
+        </div>
+        <div class="member-status"><span class="status-dot"></span></div>
+      </div>
+      <div class="panel-member" data-member="skip_level">
+        <div class="member-avatar-wrap" style="--member-color: #f59e0b;">
+          <video class="member-video" src="faces/nautral_russian_man.mp4" autoplay loop muted playsinline></video>
+        </div>
+        <div class="member-info">
+          <span class="member-name">David Park</span>
+          <span class="member-title">Future Direct Report</span>
+        </div>
+        <div class="member-status"><span class="status-dot"></span></div>
+      </div>
+      <div class="panel-member" data-member="peer">
+        <div class="member-avatar-wrap" style="--member-color: #10b981;">
+          <video class="member-video" src="faces/nautral_black_man.mp4" autoplay loop muted playsinline></video>
+        </div>
+        <div class="member-info">
+          <span class="member-name">Marcus Thompson</span>
+          <span class="member-title">Cross-Team Peer</span>
+        </div>
+        <div class="member-status"><span class="status-dot"></span></div>
+      </div>
+      <div class="panel-member" data-member="direct_report">
+        <div class="member-avatar-wrap" style="--member-color: #f43f5e;">
+          <video class="member-video" src="faces/nautral_white_woman.mp4" autoplay loop muted playsinline></video>
+        </div>
+        <div class="member-info">
+          <span class="member-name">Emily Parker</span>
+          <span class="member-title">Skip-Level Manager</span>
+        </div>
+        <div class="member-status"><span class="status-dot"></span></div>
+      </div>
+    </div>
+
+    <!-- Stage 1: Presentation -->
+    <section id="stage-presentation" class="stage active">
+      <div class="stage-container">
+        <div class="stage-header">
+          <h1>Present Your Case</h1>
+          <p class="stage-subtitle">You're standing before your promotion review panel. Speak or type your case. The
+            panel is listening.</p>
+        </div>
+        <div class="presentation-area">
+          <div class="mic-controls">
+            <button id="btn-mic-presentation" class="btn-mic" title="Click to start speaking">
+              <svg class="mic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <line x1="8" y1="23" x2="16" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <svg class="mic-icon-active" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:none;">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="currentColor" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <line x1="8" y1="23" x2="16" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span class="mic-label">Speak</span>
+            </button>
+            <div id="mic-status-presentation" class="mic-status" style="display:none;">
+              <span class="mic-pulse"></span>
+              <span>Listening...</span>
+            </div>
+          </div>
+          <textarea id="presentation-input"
+            placeholder="Speak using the microphone above, or type here...
+
+Describe your impact, leadership growth, technical contributions, cross-team collaboration, and anything else the panel should know."
+            rows="5"></textarea>
+          <div class="presentation-footer">
+            <span class="char-count"><span id="char-count">0</span> characters</span>
+            <button id="btn-submit-presentation" class="btn-primary" disabled>
+              <span>Submit to Panel</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Q&A -->
+    <section id="stage-qa" class="stage">
+      <div class="stage-container">
+        <div class="qa-conversation" id="qa-conversation">
+          <div class="qa-start-message">
+            <div class="qa-icon">💬</div>
+            <p>The panel has heard your presentation. They now have questions.</p>
+          </div>
+        </div>
+        <!-- Unified Chat Input Bar (Visible when User is answering) -->
+        <div class="qa-input-area" id="qa-input-area" style="display:none;">
+          <div class="chat-input-wrapper">
+            <button id="btn-mic-qa" class="btn-chat-mic" title="Click to start speaking">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+                <line x1="8" y1="23" x2="16" y2="23" />
+              </svg>
+            </button>
+
+            <textarea id="qa-text-input" class="chat-textarea" placeholder="Type your answer, or use the mic..."
+              rows="1"></textarea>
+
+            <button id="btn-submit-qa" class="btn-chat-send" title="Send Answer" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+            </button>
+          </div>
+          <div id="qa-mic-status" class="chat-mic-status" style="display:none;">Listening...</div>
+        </div>
+
+        <!-- Flow Controls (Visible when waiting for Panel or moving on) -->
+        <div class="qa-buttons" id="qa-flow-controls" style="padding-bottom: 0;">
+          <button id="btn-next-question" class="btn-primary" style="border-radius: 99px; padding: 0.75rem 2rem;">
+            <span>Ask Next Question</span>
+          </button>
+        </div>
+
+        <div style="text-align: center; margin-top: 1rem; padding-bottom: 2rem;">
+          <button id="btn-end-qa" class="btn-ghost" style="font-size: 0.9rem; color: var(--text-secondary);">
+            <span>Skip remaining & goto Deliberation →</span>
+          </button>
+        </div>
+      </div>
+  </div>
+  </section>
+
+  <section id="stage-discussion" class="stage">
+    <div class="stage-container discussion-layout">
+      <!-- Metrics Panel -->
+      <div id="metrics-panel" class="metrics-panel" style="display:none;">
+        <div class="metric-card">
+          <div class="metric-label">Promotion Confidence</div>
+          <div class="metric-bars" id="metric-confidence"></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Decision Momentum</div>
+          <div class="metric-alignment" id="metric-momentum">
+            <div class="alignment-bar-track">
+              <div class="alignment-bar-fill" id="momentum-fill"
+                style="background: linear-gradient(90deg, var(--accent-rose), var(--accent-blue), var(--accent-emerald));">
+              </div>
+            </div>
+            <span class="alignment-label" id="momentum-label">—</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Strategic Leadership</div>
+          <div class="metric-bars" id="metric-strategic-leadership"></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Execution Ownership</div>
+          <div class="metric-bars" id="metric-execution-ownership"></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Consensus Gap</div>
+          <div class="metric-alignment" id="metric-consensus-gap">
+            <div class="alignment-bar-track">
+              <div class="alignment-bar-fill" id="consensus-gap-fill"
+                style="background: linear-gradient(90deg, var(--accent-emerald), var(--accent-amber), var(--accent-rose));">
+              </div>
+            </div>
+            <span class="alignment-label" id="consensus-gap-label">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Discussion Messages -->
+      <div class="discussion-conversation" id="discussion-conversation"></div>
+
+      <!-- Playback Controls -->
+      <div id="discussion-controls" class="discussion-controls">
+        <div id="discussion-status" class="discussion-status">
+          <div class="typing-indicator">
+            <span></span><span></span><span></span>
+          </div>
+          <span>The panel is deliberating...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

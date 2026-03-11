@@ -1,0 +1,21 @@
+{
+  "name": "decision-room",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interactive simulation where you present to a panel and observe their private deliberation",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock": "^3.1004.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.1004.0",
+    "@aws-sdk/client-polly": "^3.1001.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "uuid": "^11.1.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
